@@ -22,7 +22,7 @@ The interesting part of a checkout is what happens when things change: a price i
 
 ## Original Efood catalog
 
-The original six EBAC restaurants and their 22 menu items can be restored to our own PostgreSQL database without removing the two newer demo restaurants or changing existing orders. See the [non-destructive legacy catalog import guide](docs/IMPORT_EBAC.md). Photos and text originate from the original course API and are used for educational demonstration.
+The original six EBAC restaurants and their 22 menu items were restored to the portfolio's Neon PostgreSQL database, alongside two fictional demo restaurants (8 restaurants and 26 dishes when restored). The import remains repeatable for new environments without removing existing restaurants, stock or order history. See the [non-destructive legacy catalog import guide](docs/IMPORT_EBAC.md). Photos and text originate from the original course API and are used for educational demonstration.
 
 ## Quick start: Docker
 
@@ -118,7 +118,7 @@ Customers can cancel only a placed order. Merchants can cancel placed or accepte
 
 **Small scope, explicit rules.** One restaurant per order. All money is BRL and represented as decimal strings in the native API. There are no delivery fees, discounts or payment-provider integrations in this version. The legacy adapter alone exposes numeric prices to match the current React types.
 
-**Frontend integration without a surprise deployment.** The companion frontend changes are prepared in [draft PR #1](https://github.com/herick-gomes/Efood/pull/1), on `feat/own-api-integration` in Efood. They replace card collection with sign-in and a simulated checkout, preserve retry keys, and show the total confirmed by the server. See [integration notes](docs/FRONTEND.md). The currently published site is not switched automatically.
+**Deployed full-stack integration.** The [React frontend](https://efood-kappa-three.vercel.app/) is connected to this Django API in production, replacing card collection with sign-in and simulated checkout. The API checks availability and computes the final total server-side; idempotency keys allow safe retries. Six original EBAC restaurants were added to Neon alongside two fictional demo restaurants using the [non-destructive catalog import](docs/IMPORT_EBAC.md). See [integration notes](docs/FRONTEND.md).
 
 ## Verification
 
