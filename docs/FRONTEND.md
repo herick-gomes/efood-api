@@ -6,7 +6,7 @@ There are no real ratings in the demo dataset. The compatibility field `avaliaca
 
 The old EBAC checkout accepted client prices and card fields. This API intentionally does not copy that write contract. The new client sends product IDs, quantities and delivery details, with a Bearer access token and UUID Idempotency-Key. Card and price fields are rejected.
 
-The integration branch `feat/own-api-integration` in `herick-gomes/Efood` includes:
+The [production React frontend](https://efood-kappa-three.vercel.app/) includes:
 
 - Catalog requests to the compatibility adapter.
 - An in-memory JWT client with refresh rotation and logout.
@@ -19,4 +19,4 @@ The integration branch `feat/own-api-integration` in `herick-gomes/Efood` includ
 
 A page reload requires logging in again and does not preserve checkout idempotency intent. This limitation is documented; production clients would need a durable checkout-intent design. The cart still supports one unit per product and mixed-restaurant carts are rejected by the backend.
 
-Frontend changes are prepared for review, not merged into the published site. Deploy the API, configure the exact CORS origin and frontend environment URL, and exercise the complete flow in a real browser before merging.
+The frontend integration was merged and deployed to production. The original EBAC restaurant catalog has also been restored into Neon (see [import notes](IMPORT_EBAC.md)). For new environments, configure exact CORS origins and the frontend API URL, and exercise the complete flow with a simulated order before public release.
