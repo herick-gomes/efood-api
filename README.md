@@ -8,6 +8,14 @@ The interesting part of a checkout is what happens when things change: a price i
 
 **Portfolio demo:** payments are simulated. No card data is accepted, no charge is made and no real delivery is arranged.
 
+## Live project & portfolio case
+
+**[Try the live Efood app](https://efood-kappa-three.vercel.app/)** · **[English case study](https://github.com/herick-gomes/Efood/blob/main/docs/CASE_STUDY.md)** · **[Estudo de caso em português](https://github.com/herick-gomes/Efood/blob/main/docs/ESTUDO_DE_CASO.md)** · **[React frontend](https://github.com/herick-gomes/Efood)**
+
+![Published React restaurant menu backed by this Django API](https://raw.githubusercontent.com/herick-gomes/Efood/main/docs/images/efood-bella-desktop.webp)
+
+This screenshot shows the original Efood restaurant menu now served by our Django REST API. The checkout is simulated; this is an educational portfolio project, not a live food business.
+
 ## What it does
 
 - Customer registration and JWT authentication, with rotating refresh tokens and logout revocation.
